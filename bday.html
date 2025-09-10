@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ripann’s Birthday Date 💖</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #000, #f5f5dc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      width: 90%;
+      max-width: 800px;   /* lebih panjang */
+      padding: 25px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .card.active { display: block; }
+    h2 { color: #b85c7f; }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #d2a679;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #b5835a; }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ROAD STYLE scrollable */
+    .road-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: #333;
+      border-radius: 14px;
+      margin-top: 20px;
+      overflow-x: auto;       /* 🔥 scroll horizontal */
+      overflow-y: hidden;
+      white-space: nowrap;
+    }
+    .road {
+      position: relative;
+      display: inline-block;
+      height: 100%;
+      width: 2000px;          /* 🔥 panjang jalannya */
+    }
+    .road-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(
+        to right,
+        white 0 30px,
+        transparent 30px 60px
+      );
+      transform: translateY(-50%);
+    }
+    .car {
+      position: absolute;
+      top: 48%;
+      left: 0;
+      font-size: 28px;
+      transition: left 1s ease;
+      transform: translateY(-50%);
+    }
+    .event-board {
+      position: absolute;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-size: 14px;
+      white-space: nowrap;
+      color: #2c2c2c;
+    }
+
+    /* Dresscode palette */
+    .palette {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .color-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid #2c2c2c;
+    }
+    .beige {background: #f5f5dc;}
+    .black {background: #000;}
+  </style>
+</head>
+<body>
+  <!-- Intro -->
+  <div id="card1" class="card active">
+    <h2>Hey Ripann 💕</h2>
+    <p>So... it’s ur birthday 🎂  
+    and I wanna take u on a special date.  
+    Do u wanna come with me? 🥰</p>
+    <button onclick="nextCard(2)">Yes I want 💕</button>
+    <button onclick="nextCard('no')">No 😅</button>
+  </div>
+
+  <!-- No option -->
+  <div id="cardNo" class="card">
+    <h2>Nooo 😭</h2>
+    <p>You can’t say no... u HAVE HAVE HAVE to come! 🥺💖  
+    Don’t click this again hehe mwah.</p>
+    <button onclick="nextCard(2)">Okay fine, Yes! 😘</button>
+  </div>
+
+  <!-- Date & Time -->
+  <div id="card2" class="card">
+    <h2>📅 Date & Time</h2>
+    <p>Sunday, September 21th 2025<br>Start from 15:00 WITA</p>
+    <button onclick="nextCard(3)">Next ➡️</button>
+  </div>
+
+  <!-- Dresscode -->
+  <div id="card3" class="card">
+    <h2>👗 Dresscode</h2>
+    <p>Theme: Beige & Black 🖤✨</p>
+    <div class="palette">
+      <div class="color-box beige"></div>
+      <div class="color-box black"></div>
+    </div>
+    <button onclick="nextCard(4)">Next ➡️</button>
+  </div>
+
+  <!-- Roadmap Rundown -->
+  <div id="card4" class="card">
+    <h2>✨ What are we gonna do?</h2>
+    <div class="road-container">
+      <div class="road" id="road">
+        <div class="road-line"></div>
+        <div class="car" id="car">🚗</div>
+      </div>
+    </div>
+    <button id="nextEventBtn">Start Journey ➡️</button>
+  </div>
+
+  <!-- Closing -->
+  <div id="card5" class="card">
+    <h2>💖 Can’t Wait!</h2>
+    <p>Your presence is already a gift 🎁💝<br>  
+    See u on your birthday date, sayang 🥰✨</p>
+  </div>
+
+  <script>
+    function nextCard(num) {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      if(num === 'no') {
+        document.getElementById("cardNo").classList.add("active");
+      } else {
+        document.getElementById("card"+num).classList.add("active");
+      }
+    }
+
+    // ROADMAP EVENTS
+    const events = [
+      "15:00 - 16:30 → Prepare & On the way 🚗✨",
+      "16:30 - 17:00 → Photobooth 📸💖",
+      "17:00 - 17:30 → On the way 🚗🎶",
+      "17:30 - 18:00 → Gelato Date 🍨💕",
+      "18:00 - 18:15 → On the way 🚗🌙",
+      "18:00 - 19:30 → Dinner Date 🍽️🥂",
+      "19:30 → Back Home 🏠💤"
+    ];
+
+    let currentEvent = 0;
+    const car = document.getElementById("car");
+    const road = document.getElementById("road");
+    const container = document.querySelector(".road-container");
+    const btn = document.getElementById("nextEventBtn");
+
+    btn.onclick = () => {
+      if(currentEvent < events.length) {
+        const pos = (road.clientWidth / (events.length+1)) * (currentEvent+1);
+        car.style.left = pos + "px";
+
+        const board = document.createElement("div");
+        board.className = "event-board";
+        board.style.left = pos + "px";
+        
+        if(currentEvent % 2 === 0) {
+          board.style.top = "25%"; // atas
+        } else {
+          board.style.top = "75%"; // bawah
+        }
+
+        board.textContent = events[currentEvent];
+        road.appendChild(board);
+
+        // auto-scroll ikut mobil
+        container.scrollTo({
+          left: pos - 100,
+          behavior: "smooth"
+        });
+
+        currentEvent++;
+        if(currentEvent === events.length) {
+          btn.textContent = "Finish 🎉";
+        }
+      } else {
+        nextCard(5);
+      }
+    }
+  </script>
+</body>
+</html>
